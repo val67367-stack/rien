@@ -1,0 +1,24 @@
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --primary:#0b5ed7; --accent:#1f6feb; --muted:#6b7280; --danger:#e11d48; --radius:8px; --gap:16px; --pad:14px;
+  font-size:15px;
+}
+*{box-sizing:border-box}
+body{font-family: "Segoe UI", Roboto, -apple-system, system-ui, sans-serif; margin:0; background:var(--bg); color:#071124}
+.pn-topbar{height:64px; background:#072246; color:#fff; display:flex; align-items:center; padding:0 20px; gap:16px}
+.pn-topbar .pn-logo{font-weight:700}
+.pn-topbar .pn-nav{display:flex; gap:12px; margin-left:20px}
+.pn-topbar .pn-nav a{color:#cfe3ff; text-decoration:none}
+.pn-topbar .pn-user{margin-left:auto}
+.pn-main{display:flex; gap:20px; max-width:1100px; margin:20px auto; padding:0 20px}
+.pn-sidebar{width:220px}
+.pn-wid{background:var(--card); padding:12px; border-radius:8px; margin-bottom:12px; box-shadow:0 1px 4px rgba(2,6,23,0.06)}
+.pn-content{flex:1}
+.pn-card{background:var(--card); padding:var(--pad); border-radius:var(--radius); box-shadow:0 1px 6px rgba(2,6,23,0.06)}
+.pn-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.pn-table{width:100%; border-collapse:collapse}
+.pn-table th, .pn-table td{padding:8px; border-bottom:1px solid #eef2f7}
+.pn-error{color:var(--danger); margin:8px 0}
+.pn-login{display:flex; align-items:center; justify-content:center; height:100vh}
+.pn-login .pn-card{width:320px}
+button{background:var(--primary); color:white; border:none; padding:10px 12px; border-radius:6px}
+@media (max-width:900px){ .pn-main{flex-direction:column} .pn-sidebar{width:auto} }

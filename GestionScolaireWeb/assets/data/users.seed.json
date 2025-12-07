@@ -1,0 +1,6 @@
+[
+  {"id":1,"username":"admin","password":"admin","role":"admin","name":"Administrateur"},
+  {"id":2,"username":"prof1","password":"prof123","role":"prof","name":"Mme Dupont"},
+  {"id":3,"username":"eleve1","password":"eleve123","role":"eleve","name":"Jean Martin","classId":1},
+  {"id":4,"username":"parent1","password":"parent123","role":"parent","name":"M. Martin","childId":3}
+]

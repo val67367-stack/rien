@@ -1,0 +1,20 @@
+/* Messages module styles */
+.msg-layout{display:flex;gap:12px}
+.msg-side{width:280px;background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 6px rgba(2,6,23,0.06)}
+.msg-main{flex:1;background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 6px rgba(2,6,23,0.06)}
+.conv-item{display:flex;gap:8px;padding:8px;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.conv-item:hover{background:#f8fbff}
+.avatar{width:40px;height:40px;border-radius:6px;background:linear-gradient(135deg,#0b5ed7,#1f6feb);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.conv-meta{flex:1}
+.conv-snippet{color:#6b7280;font-size:13px}
+.thread-header{display:flex;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #eef2f7}
+.thread-list{padding:12px;max-height:420px;overflow:auto}
+.msg{padding:8px;margin-bottom:8px;border-radius:8px}
+.msg.me{background:#e6f0ff;text-align:right}
+.msg.them{background:#f4f7fb;text-align:left}
+.msg-meta{font-size:12px;color:#334155;margin-bottom:6px}
+.msg-body{white-space:pre-wrap}
+.msg-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.msg-form input, .msg-form textarea{width:100%;padding:8px;border:1px solid #e6eefb;border-radius:6px}
+.msg-attach-list{display:flex;gap:8px;flex-wrap:wrap}
+.msg-attach{background:#f1f5f9;padding:6px;border-radius:6px;font-size:13px}

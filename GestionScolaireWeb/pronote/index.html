@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pronote Lite — Connexion</title>
+  <link rel="stylesheet" href="/assets/css/gsw.theme.css">
+</head>
+<body>
+  <div class="pn-login">
+    <div class="pn-card">
+      <h1>GestionScolaireWeb</h1>
+      <form id="loginForm">
+        <label>Identifiant
+          <input id="username" name="username" required>
+        </label>
+        <label>Mot de passe
+          <input id="password" name="password" type="password" required>
+        </label>
+        <div id="loginError" class="pn-error" aria-live="polite"></div>
+        <button type="submit">Se connecter</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/GestionScolaireWeb/assets/js/lib/AuthService.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/lib/UserService.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/util.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/auth.js" defer></script>
+</body>
+</html>

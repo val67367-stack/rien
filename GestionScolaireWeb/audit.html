@@ -1,0 +1,29 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit — Vérification dépendances externes</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="container">
+    <section class="card">
+      <h2>Audit automatique — Références externes</h2>
+      <p>Cette page scanne les fichiers locaux pour détecter toute référence à des ressources externes (http/https, CDNs, Formspree, etc.). Visible uniquement par l'administrateur.</p>
+      <p><button id="runAudit">Re-scanner</button></p>
+      <div id="auditSummary"></div>
+      <div id="auditResults"></div>
+    </section>
+  </main>
+  <footer class="site-footer">© GestionScolaireWeb — Prototype</footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/util.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/audit.js" defer></script>
+</body>
+</html>

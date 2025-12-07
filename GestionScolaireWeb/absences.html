@@ -1,0 +1,56 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absences — GestionScolaireWeb</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="container">
+    <section class="card">
+      <h2>Absences et retards</h2>
+      <div id="absContainer"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Contact • À propos • Politique de confidentialité</footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      window.GSW_auth.authorizePage(['eleve','parent','prof','admin']);
+      const user = window.GSW_auth.getCurrent();
+      const d = window.GSW_data.getAll();
+      let html='';
+      if(user.role==='prof'){
+        html += `<form id="absForm"><label>Élève (id)</label><input id="abs_student" required><label>Date</label><input id="abs_date" type="date" required><label>Type</label><select id="abs_type"><option value="absence">Absence</option><option value="retard">Retard</option></select><label>Motif</label><input id="abs_reason"></form><button id="absAdd">Marquer</button><div id="absMsg"></div>`;
+        html += `<h3>Dernières absences</h3>`;
+        html += `<ul class="item-list">${(d.absences||[]).map(a=>`<li>${a.studentId} — ${a.date} — ${a.type} — ${a.reason||''}</li>`).join('')}</ul>`;
+      } else {
+        const studentId = user.role==='parent' ? user.childId : user.id;
+        const abs = (d.absences||[]).filter(a=>a.studentId===studentId);
+        html += `<ul class="item-list">${abs.map(a=>`<li>${a.date} — ${a.type} — ${a.reason||''}</li>`).join('')}</ul>`;
+      }
+      document.getElementById('absContainer').innerHTML = html;
+
+      const addBtn = document.getElementById('absAdd');
+      if(addBtn){
+        addBtn.addEventListener('click',function(){
+          const sid = parseInt(document.getElementById('abs_student').value,10);
+          const date = document.getElementById('abs_date').value;
+          const type = document.getElementById('abs_type').value;
+          const reason = document.getElementById('abs_reason').value;
+          window.GSW_data.update(d=>{ d.absences = d.absences||[]; d.absences.push({id:Date.now(),studentId:sid,date:date,type:type,reason:reason}); });
+          document.getElementById('absMsg').textContent='Absence ajoutée.';
+          setTimeout(()=>location.reload(),700);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

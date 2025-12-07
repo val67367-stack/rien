@@ -1,0 +1,68 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devoirs — GestionScolaireWeb</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="container">
+    <section class="card">
+      <h2>Devoirs</h2>
+      <div id="devoirsContainer"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Contact • À propos • Politique de confidentialité</footer>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/util.js" defer></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/forms.js" defer></script>
+  <script src="assets/js/vendor-pdf.js" defer></script>
+  <script src="assets/js/devoirs-upload.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      window.GSW_auth.authorizePage(['eleve','parent','prof','admin']);
+      const esc = (s)=> (window.GSW_util && typeof window.GSW_util.escapeHtml === 'function') ? window.GSW_util.escapeHtml(s) : String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const user = window.GSW_auth.getCurrent();
+      const d = window.GSW_data.getAll();
+      let html='';
+      if(user.role==='prof'){
+        html += `<form id="devForm"><label>Titre</label><input id="dev_title" required><label>Description</label><textarea id="dev_desc"></textarea><label>Date limite</label><input id="dev_due" type="date" required><label>Classe (id)</label><input id="dev_class" required><button>Créer devoir</button></form><div id="devMsg"></div>`;
+      }
+      // liste des devoirs
+      const devs = d.devoirs || [];
+      html += `<h3>Devoirs</h3><ul class="item-list">${devs.map(dv=>`<li>${esc(dv.title)} — ${esc(dv.description)} — ${esc(dv.due)} (classe ${esc(dv.classId)})</li>`).join('')}</ul>`;
+      // si élève : bouton marquer rendu
+      if(user.role==='eleve'){
+        html += `<h4>Marquer rendu</h4><form id="devDone"><label>Devoir (id)</label><input name="dd_id" id="dd_id"><label>Fichier (rendu)</label><input type="file" id="dd_file" required><label>Commentaire</label><input id="dd_comment"><button>Déposer le rendu</button></form><div id="dd_msg"></div><div class="rendus-block"><div class="rendus-ui"><input class="rendus-search" type="search" placeholder="Rechercher fichiers / élève..."><label class="perpage-label">Par page: <select class="rendus-perpage"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></label><button class="btn-view-rendus">Voir mes rendus</button><button class="rendus-prev">Précédent</button><button class="rendus-next">Suivant</button></div><div class="rendus-container"></div></div>`;
+      }
+      document.getElementById('devoirsContainer').innerHTML = html;
+
+      const devForm = document.getElementById('devForm');
+      if(devForm){
+        devForm.addEventListener('submit',function(e){
+          e.preventDefault();
+          const title = document.getElementById('dev_title').value.trim();
+          const desc = document.getElementById('dev_desc').value.trim();
+          const due = document.getElementById('dev_due').value;
+          const cls = parseInt(document.getElementById('dev_class').value,10);
+          window.GSW_data.update(d=>{ d.devoirs = d.devoirs||[]; d.devoirs.push({id:Date.now(),classId:cls,title:title,description:desc,due:due,createdBy:user.id,doneBy:[]}); });
+          document.getElementById('devMsg').textContent='Devoir créé.';
+          setTimeout(()=>location.reload(),700);
+        });
+      }
+
+      const doneForm = document.getElementById('devDone');
+      if(doneForm){
+        // submission handled by devoirs-upload.js for file processing
+      }
+
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — GestionScolaireWeb</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="container">
+    <section class="card">
+      <h2>Notes</h2>
+      <p>Consultez vos notes ou saisissez des notes (professeur).</p>
+      <div id="notesContainer"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Contact • À propos • Politique de confidentialité</footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      window.GSW_auth.authorizePage(['eleve','parent','prof','admin']);
+      const esc = (s)=> (window.GSW_util && typeof window.GSW_util.escapeHtml === 'function') ? window.GSW_util.escapeHtml(s) : String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const user = window.GSW_auth.getCurrent();
+      const d = window.GSW_data.getAll();
+      let html = '';
+      if(user.role==='prof'){
+        // saisie simple
+        html += `<form id="noteAdd"><label>Élève (id)</label><input id="na_student" required><label>Matière</label><input id="na_subject" required><label>Note</label><input id="na_value" required><button>Ajouter</button></form><div id="na_msg"></div>`;
+        html += `<h3>Notes enregistrées</h3>`;
+        html += `<ul class="item-list">${(d.notes||[]).map(n=>`<li>${esc(n.studentId)} — ${esc(n.subject)}: ${esc(n.value)} — ${esc(n.date)}</li>`).join('')}</ul>`;
+      } else {
+        // élève ou parent : afficher notes de l'élève
+        const studentId = user.role==='parent' ? user.childId : user.id;
+        const notes = (d.notes||[]).filter(n=>n.studentId===studentId);
+        html += `<ul class="item-list">${notes.map(n=>`<li>${esc(n.subject)}: ${esc(n.value)} — ${esc(n.date)}</li>`).join('')}</ul>`;
+      }
+      document.getElementById('notesContainer').innerHTML = html;
+
+      const noteForm = document.getElementById('noteAdd');
+      if(noteForm){
+        noteForm.addEventListener('submit',function(e){
+          e.preventDefault();
+          const sid = parseInt(document.getElementById('na_student').value,10);
+          const subj = document.getElementById('na_subject').value.trim();
+          const val = parseFloat(document.getElementById('na_value').value);
+          window.GSW_data.update(d=>{ d.notes = d.notes||[]; d.notes.push({id:Date.now(),studentId:sid,subject:subj,value:val,teacherId:user.id,date:new Date().toISOString().slice(0,10)}); });
+          document.getElementById('na_msg').textContent='Note ajoutée.';
+          setTimeout(()=>location.reload(),700);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

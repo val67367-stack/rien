@@ -1,0 +1,36 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connexion — GestionScolaireWeb</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="container">
+    <section class="card login-card">
+      <h2>Se connecter</h2>
+      <form id="loginForm">
+        <label for="username">Utilisateur</label>
+        <input id="username" name="username" required>
+
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Connexion</button>
+      </form>
+      <div id="loginError" class="error"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">© GestionScolaireWeb — Prototype</footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/forms.js"></script>
+  <script src="assets/js/nav.js"></script>
+</body>
+</html>

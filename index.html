@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Index — Nouveau dossier (5)</title>
+    <style>
+      :root{--muted:#94a3b8;--accent:#0ea5a4}
+      html,body{height:100%}
+      body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;margin:0;background:#0b1220;color:#e6eef7;padding:28px}
+      header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+      h1{font-size:20px;margin:0}
+      p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+      .controls{display:flex;gap:8px;align-items:center}
+      input[type=search]{background:#071224;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:inherit;min-width:240px}
+      button.icon{background:transparent;border:1px solid rgba(255,255,255,0.04);color:#cfe9ff;padding:8px 10px;border-radius:8px;cursor:pointer}
+      main{margin-top:18px}
+      .section{margin-top:18px}
+      .section h2{font-size:13px;color:var(--muted);margin:0 0 10px 6px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+      .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:12px;border-radius:10px}
+      .card h3{margin:0;font-size:15px}
+      .card .path{font-family:monospace;font-size:12px;color:var(--muted);display:block;margin:8px 0}
+      .actions{display:flex;gap:8px;flex-wrap:wrap}
+      .btn{background:var(--accent);border:none;padding:8px 10px;border-radius:8px;color:#012;text-decoration:none;font-weight:600;cursor:pointer}
+      .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+      .small{font-size:12px;padding:6px 8px}
+      .ok{color:#86efac}
+      .bad{color:#fb7185}
+      footer{margin-top:22px;color:var(--muted);font-size:13px}
+      @media (max-width:640px){ header{flex-direction:column;align-items:flex-start} .controls{width:100%;justify-content:space-between} input[type=search]{flex:1} }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Index des pages — Nouveau dossier (5)</h1>
+        <p class="lead">Navigation locale — recherche, vérification et actions rapides.</p>
+      </div>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Rechercher une page (ex: devoirs, messagerie, pronote...)">
+        <div>
+          <button id="refreshBtn" class="icon" title="Vérifier tous les liens">🔎 Vérifier</button>
+          <button id="openAll" class="icon" title="Ouvrir toutes les pages dans de nouveaux onglets">📂 Ouvrir tout</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="rootSection">
+        <h2>Racine du projet</h2>
+        <div class="grid" id="rootGrid"></div>
+      </section>
+
+      <section class="section" id="pronoteSection">
+        <h2>Pronote (interface locale)</h2>
+        <div class="grid" id="pronoteGrid"></div>
+      </section>
+
+      <section class="section" id="otherSection">
+        <h2>Autres pages</h2>
+        <div class="grid" id="otherGrid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span id="status">Prêt.</span>
+      <span style="margin-left:12px">• Servez le dossier avec un serveur statique (ex: <code>python -m http.server 8000</code>).</span>
+    </footer>
+
+    <script>
+      const PAGES = [
+        {title:'Accueil', path:'GestionScolaireWeb/index.html', group:'root'},
+        {title:'Login', path:'GestionScolaireWeb/login.html', group:'root'},
+        {title:'Notes', path:'GestionScolaireWeb/notes.html', group:'root'},
+        {title:'Messagerie', path:'GestionScolaireWeb/messagerie.html', group:'root'},
+        {title:'Devoirs', path:'GestionScolaireWeb/devoirs.html', group:'root'},
+        {title:'Emploi du temps', path:'GestionScolaireWeb/emploi-du-temps.html', group:'root'},
+        {title:'Absences', path:'GestionScolaireWeb/absences.html', group:'root'},
+        {title:'Gestion utilisateurs', path:'GestionScolaireWeb/gestion-users.html', group:'root'},
+        {title:'Audit', path:'GestionScolaireWeb/audit.html', group:'root'},
+        {title:'Dashboard Élève', path:'GestionScolaireWeb/dashboard-eleve.html', group:'root'},
+        {title:'Dashboard Parent', path:'GestionScolaireWeb/dashboard-parent.html', group:'root'},
+        {title:'Dashboard Prof', path:'GestionScolaireWeb/dashboard-prof.html', group:'root'},
+        {title:'Dashboard Admin', path:'GestionScolaireWeb/dashboard-admin.html', group:'root'},
+
+        {title:'Pronote - index', path:'GestionScolaireWeb/pronote/index.html', group:'pronote'},
+        {title:'Pronote - Notes', path:'GestionScolaireWeb/pronote/notes.html', group:'pronote'},
+        {title:'Pronote - Devoirs', path:'GestionScolaireWeb/pronote/devoirs.html', group:'pronote'},
+        {title:'Pronote - Messagerie', path:'GestionScolaireWeb/pronote/messagerie.html', group:'pronote'},
+        {title:'Pronote - Gestion users', path:'GestionScolaireWeb/pronote/gestion-users.html', group:'pronote'},
+        {title:'Pronote - Emploi du temps', path:'GestionScolaireWeb/pronote/emploi-du-temps.html', group:'pronote'},
+        {title:'Pronote - Absences', path:'GestionScolaireWeb/pronote/absences.html', group:'pronote'},
+        {title:'Pronote - Démo local', path:'pronote/local.html', group:'pronote'}
+      ];
+
+      function el(tag, props={}, children=[]){ const e=document.createElement(tag); Object.entries(props).forEach(([k,v])=>{ if(k==='class') e.className=v; else if(k==='html') e.innerHTML=v; else e.setAttribute(k,v); }); (Array.isArray(children)?children:[children]).forEach(c=>{ if(typeof c==='string') e.appendChild(document.createTextNode(c)); else if(c instanceof Node) e.appendChild(c); }); return e; }
+
+      function makeCard(page){
+        const card = el('div',{class:'card'});
+        card.appendChild(el('h3',{}, page.title));
+        card.appendChild(el('span',{class:'path'}, page.path));
+        const actions = el('div',{class:'actions'});
+        const open = el('button',{class:'btn small'}, 'Ouvrir'); open.addEventListener('click', ()=>{ window.location.href = page.path; });
+        const openNew = el('button',{class:'btn small ghost'}, 'Ouvrir (nouvel onglet)'); openNew.addEventListener('click', ()=>{ window.open(page.path,'_blank'); });
+        const copy = el('button',{class:'btn small ghost'}, 'Copier chemin'); copy.addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(page.path); setStatus('Chemin copié'); }catch(e){ setStatus('Impossible de copier'); } });
+        const check = el('button',{class:'btn small ghost'}, 'Vérifier'); check.addEventListener('click', async ()=>{ await verifyLink(card, page.path); });
+        actions.appendChild(open); actions.appendChild(openNew); actions.appendChild(copy); actions.appendChild(check);
+        card.appendChild(actions);
+        return card;
+      }
+
+      function populate(){
+        const rootGrid = document.getElementById('rootGrid'); const pronoteGrid = document.getElementById('pronoteGrid'); const otherGrid = document.getElementById('otherGrid');
+        rootGrid.innerHTML=''; pronoteGrid.innerHTML=''; otherGrid.innerHTML='';
+        const q = (document.getElementById('q').value||'').toLowerCase();
+        PAGES.forEach(p=>{
+          if(q && !(p.title.toLowerCase().includes(q) || p.path.toLowerCase().includes(q))) return;
+          const card = makeCard(p);
+          if(p.group==='pronote') pronoteGrid.appendChild(card);
+          else if(p.group==='root') rootGrid.appendChild(card);
+          else otherGrid.appendChild(card);
+        });
+      }
+
+      async function verifyLink(card, path){
+        const statusEl = el('div',{class:'small'}, '...'); card.appendChild(statusEl);
+        try{
+          const res = await fetch(path, {cache:'no-store'});
+          if(res.ok){ statusEl.textContent = 'OK'; statusEl.classList.add('ok'); }
+          else { statusEl.textContent = 'Introuvable'; statusEl.classList.add('bad'); }
+        }catch(e){ statusEl.textContent = 'Erreur'; statusEl.classList.add('bad'); }
+        setTimeout(()=>{ try{ card.removeChild(statusEl); }catch(e){} }, 3500);
+      }
+
+      async function verifyAll(){
+        setStatus('Vérification en cours...');
+        for(const p of PAGES){
+          const card = Array.from(document.querySelectorAll('.card')).find(c=> c.querySelector('.path') && c.querySelector('.path').textContent===p.path);
+          if(card) await verifyLink(card, p.path);
+        }
+        setStatus('Vérification terminée');
+      }
+
+      function setStatus(s){ document.getElementById('status').textContent = s; }
+
+      document.getElementById('q').addEventListener('input', ()=> populate());
+      document.getElementById('refreshBtn').addEventListener('click', ()=> verifyAll());
+      document.getElementById('openAll').addEventListener('click', ()=>{ PAGES.forEach(p=> window.open(p.path,'_blank')); });
+
+      // initial render
+      populate();
+
+      // keyboard: focus search with /
+      document.addEventListener('keydown', (e)=>{ if(e.key==='/' && document.activeElement.tagName!=='INPUT' && document.activeElement.tagName!=='TEXTAREA'){ e.preventDefault(); document.getElementById('q').focus(); } });
+    </script>
+    <script>
+      // si vous préférez un index entièrement automatique, utilisez `node tools/generate_index.js` depuis la racine
+      // Le script génère une page `index.html` listant tous les fichiers HTML du projet.
+      // Exemple : ouvrir PowerShell, puis : `node tools/generate_index.js`
+    </script>
+  </body>
+</html>

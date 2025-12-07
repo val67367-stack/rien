@@ -1,0 +1,37 @@
+<!-- Créé automatiquement le 07/12/2025 par Copilot → GestionScolaireWeb -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emploi du temps — GestionScolaireWeb</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+  <main class="container">
+    <section class="card">
+      <h2>Emploi du temps</h2>
+      <p>Bienvenue dans votre emploi du temps. Sélectionnez une semaine pour afficher les créneaux.</p>
+      <div id="timetableContainer"></div>
+    </section>
+  </main>
+  <footer class="site-footer">Contact • À propos • Politique de confidentialité</footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      // Autoriser tous les rôles connectés
+      window.GSW_auth.authorizePage(['eleve','parent','prof','admin']);
+      const esc = (s)=> (window.GSW_util && typeof window.GSW_util.escapeHtml === 'function') ? window.GSW_util.escapeHtml(s) : String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const user = window.GSW_auth.getCurrent();
+      const d = window.GSW_data.getAll();
+      const tt = (d.timetable||[]).find(t=>t.userId===user.id) || {entries:[]};
+      const html = `<ul class="item-list">${tt.entries.map(e=>`<li><strong>${esc(e.day)} ${esc(e.time)}</strong> — ${esc(e.subject)}</li>`).join('')}</ul>`;
+      document.getElementById('timetableContainer').innerHTML = html;
+    });
+  </script>
+</body>
+</html>

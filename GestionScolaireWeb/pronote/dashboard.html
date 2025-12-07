@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pronote Lite — Tableau de bord</title>
+  <link rel="stylesheet" href="/assets/css/gsw.theme.css">
+</head>
+<body data-page="dashboard">
+  <header class="pn-topbar">
+    <div class="pn-logo">GestionScolaireWeb</div>
+    <nav class="pn-nav">
+      <a href="dashboard.html">Tableau de bord</a>
+      <a href="notes.html">Notes</a>
+      <a href="devoirs.html">Devoirs</a>
+      <a href="emploi-du-temps.html">Emploi du temps</a>
+      <a href="absences.html">Absences</a>
+      <a href="messagerie.html">Messagerie</a>
+      <a href="gestion-users.html">Utilisateurs</a>
+    </nav>
+    <div class="pn-user" id="pnUser">--</div>
+  </header>
+
+  <main class="pn-main">
+    <aside class="pn-sidebar">
+      <div class="pn-wid"><strong id="pnNextDueCount">0</strong><div>Prochains devoirs</div></div>
+      <div class="pn-wid"><strong id="pnAbsCount">0</strong><div>Absences</div></div>
+      <div class="pn-wid"><strong id="pnMsgCount">0</strong><div>Messages</div></div>
+    </aside>
+
+    <section class="pn-content" id="pnContent">
+      <!-- dynamic content -->
+    </section>
+  </main>
+
+  <script src="/GestionScolaireWeb/assets/js/util.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/lib/UserService.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/lib/AuthService.js" defer></script>
+  <script src="/assets/js/ui/layout.js" defer></script>
+  <script src="/GestionScolaireWeb/assets/js/pronote/app.js" defer></script>
+</body>
+</html>

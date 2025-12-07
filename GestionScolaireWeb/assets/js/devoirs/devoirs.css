@@ -1,0 +1,11 @@
+/* Devoirs module styles */
+.dv-container{display:flex;flex-direction:column;gap:12px}
+.dv-upload{display:flex;gap:8px;align-items:center}
+.dv-filters{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.dv-list{background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 6px rgba(2,6,23,0.06)}
+.dv-table{width:100%;border-collapse:collapse}
+.dv-table th,.dv-table td{padding:8px;border-bottom:1px solid #eef2f7}
+.dv-preview{max-width:100%;max-height:300px;border:1px solid #e6eefb;border-radius:6px}
+.dv-btn{background:#0b5ed7;color:#fff;padding:8px 10px;border-radius:6px;border:none}
+.dv-small{font-size:13px;color:#6b7280}
+.dv-actions button{margin-right:6px}
